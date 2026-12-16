@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EduManage | Academic Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <a class="brand" href="#dashboard">
+        EduManage<span>.</span>
+        <small>ACADEMIC MANAGEMENT</small>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav aria-label="Workspace">
+
+        <a class="nav-link active" href="#dashboard">
+            <span>◫</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="#departments">
+            <span>▥</span> Departments
+        </a>
+
+        <a class="nav-link" href="#students">
+            <span>≡</span> Students
+        </a>
+
+        <button class="nav-link" id="navAdd" type="button">
+            <span>＋</span> Add Student
+        </button>
+
+        <a class="nav-link" href="#monitoring">
+            <span>◎</span> Academic Monitoring
+        </a>
+
+        <a class="nav-link" href="#analytics">
+            <span>◷</span> Analytics
+        </a>
+
+        <a class="nav-link" href="#reports">
+            <span>⇩</span> Reports
+        </a>
+
+    </nav>
+
+    
+<div class="profile-area">
+
+    <div class="profile">
+
+        <span class="avatar" id="profileAvatar">U</span>
+
+        <div>
+
+            <strong id="profileName">
+                Loading...
+            </strong>
+
+            <small id="profileRole">
+                Loading account
+            </small>
+
+        </div>
+
+    </div>
+
+    <button type="button" id="logoutBtn"
+        class="logout-btn" disabled>
+
+        &#x21AA; Sign out
+
+    </button>
+
+    <p id="logoutMessage" role="alert"></p>
+
+</div>
+
+
+</aside>
+
+<main>
+
+    <!-- DASHBOARD -->
+
+    <header class="topbar" id="dashboard">
+
+        <div>
+            <p class="eyebrow muted">WORKSPACE / OVERVIEW</p>
+            <h2>Dashboard</h2>
+        </div>
+
+        <button class="secondary" id="refreshBtn">
+            ↻ Refresh data
+        </button>
+
+    </header>
+
+    <section class="hero">
+
+        <div>
+
+            <p class="eyebrow">ACADEMIC MANAGEMENT</p>
+
+            <h1>Welcome back, Admin.</h1>
+
+            <p>
+                Manage, monitor and simplify your academic records.
+            </p>
+
+            <span class="connection" id="status" role="status">
+                Connecting to backend...
+            </span>
+
+        </div>
+
+        <div class="hero-decoration" aria-hidden="true">
+            ✳
+        </div>
+
+    </section>
+
+    <!-- ACADEMIC OVERVIEW -->
+
+    <section aria-labelledby="overviewHeading">
+
+        <div class="section-heading">
+            <h2 id="overviewHeading">Academic overview</h2>
+            <p>A live snapshot of student performance.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <article class="stat">
+
+                <span class="stat-icon">01</span>
+                <p>Total students</p>
+                <strong id="studentCount">—</strong>
+                <small>Registered records</small>
+
+            </article>
+
+            <article class="stat">
+
+                <span class="stat-icon">02</span>
+                <p>Average CGPA</p>
+                <strong id="averageCgpa">—</strong>
+                <small>Academic performance</small>
+
+            </article>
+
+            <article class="stat">
+
+                <span class="stat-icon">03</span>
+                <p>Average attendance</p>
+                <strong id="averageAttendance">—</strong>
+                <small>Overall attendance</small>
+
+            </article>
+
+            <article class="stat">
+
+                <span class="stat-icon">04</span>
+                <p>Students with arrears</p>
+                <strong id="arrearsStudents">—</strong>
+                <small>Known positive arrears count</small>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- DEPARTMENT OVERVIEW -->
+
+    <section class="panel" id="departments">
+
+        <div class="section-heading">
+            <h2>Department overview</h2>
+            <p>Student distribution by department.</p>
+        </div>
+
+        <div id="departmentList">
+            Loading...
+        </div>
+
+    </section>
+
+    <!-- ACADEMIC MONITORING -->
+
+    <section class="panel" id="monitoring">
+
+        <div class="section-heading">
+
+            <h2>Academic Monitoring</h2>
+
+            <p>
+                Identify students requiring academic attention.
+            </p>
+
+        </div>
+
+        <div class="monitoring-grid">
+
+            <article class="monitor-card">
+
+                <span class="monitor-label">
+                    ATTENDANCE ALERT
+                </span>
+
+                <h3>Low Attendance</h3>
+
+                <strong id="lowAttendanceCount">--</strong>
+
+                <p>Students with attendance below 75%</p>
+
+                <button type="button" class="secondary"
+                    id="viewLowAttendance">
+
+                    View Students
+
+                </button>
+
+            </article>
+
+            <article class="monitor-card">
+
+                <span class="monitor-label">
+                    ACADEMIC ALERT
+                </span>
+
+                <h3>Students with Arrears</h3>
+
+                <strong id="monitorArrearsCount">--</strong>
+
+                <p>Students with one or more arrears</p>
+
+                <button type="button" class="secondary"
+                    id="viewArrears">
+
+                    View Students
+
+                </button>
+
+            </article>
+
+            <article class="monitor-card">
+
+                <span class="monitor-label">
+                    DEPARTMENT INSIGHTS
+                </span>
+
+                <h3>Student Strength</h3>
+
+                <strong id="monitorStrength">--</strong>
+
+                <p>Department-wise student distribution</p>
+
+                <button type="button" class="secondary"
+                    id="viewDepartmentStrength">
+
+                    View Departments
+
+                </button>
+
+            </article>
+
+            <article class="monitor-card">
+
+                <span class="monitor-label">
+                    PERFORMANCE ALERT
+                </span>
+
+                <h3>Low CGPA</h3>
+
+                <strong id="lowCgpaCount">--</strong>
+
+                <label>
+
+                    CGPA Threshold
+
+                    <input type="number"
+                        id="monitorCgpaThreshold"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        value="7.5"
+                        required>
+
+                </label>
+
+                <button type="button" class="secondary"
+                    id="viewLowCgpa">
+
+                    View Students
+
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- STUDENT RECORDS -->
+
+    <section class="panel" id="students">
+
+        <div class="section-heading heading-row">
+
+            <div>
+
+                <h2>Student records</h2>
+
+                <p>
+                    Find, register and manage individual students.
+                </p>
+
+            </div>
+
+            <div class="actions">
+
+                <button type="button" class="secondary"
+                    id="openBulkImport">
+
+                    Import CSV
+
+                </button>
+
+                <button type="button" class="primary"
+                    id="addBtn">
+
+                    + Add student
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="feedback" class="feedback"
+            role="status" aria-live="polite"></p>
+
+        <!-- SEARCH AND FILTERS -->
+
+        <div class="toolbar">
+
+            <label class="search-label">
+
+                Search
+
+                <input id="studentSearch"
+                    type="search"
+                    placeholder="Name, register no., department or email">
+
+            </label>
+
+            <label>
+
+                Department
+
+                <select id="departmentFilter">
+
+                    <option value="">
+                        All departments
+                    </option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                Year
+
+                <select id="yearFilter">
+
+                    <option value="">All years</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                Arrears
+
+                <select id="arrearsFilter">
+
+                    <option value="">All students</option>
+                    <option value="clear">Clear</option>
+                    <option value="pending">With arrears</option>
+                    <option value="unknown">Unknown</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                Attendance
+
+                <select id="attendanceFilter">
+
+                    <option value="">All students</option>
+                    <option value="low">Below 75%</option>
+                    <option value="normal">75% and above</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                CGPA Below
+
+                <input type="number"
+                    id="cgpaFilter"
+                    min="0"
+                    max="10"
+                    step="0.01"
+                    placeholder="e.g. 7.5">
+
+            </label>
+
+            <label>
+
+                Sort by
+
+                <select id="sortBy">
+
+                    <option value="register">
+                        Register number
+                    </option>
+
+                    <option value="name">
+                        Name A-Z
+                    </option>
+
+                    <option value="cgpa">
+                        Highest CGPA
+                    </option>
+
+                    <option value="attendance">
+                        Highest attendance
+                    </option>
+
+                </select>
+
+            </label>
+
+            <button type="button" class="secondary"
+                id="resetFilters">
+
+                Reset
+
+            </button>
+
+        </div>
+
+        <!-- STUDENT TABLE -->
+
+        <div class="table-wrap" tabindex="0"
+            aria-label="Scrollable student records">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Register no.</th>
+                        <th>Student name</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>CGPA</th>
+                        <th>Attendance</th>
+                        <th>Arrears</th>
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTableBody">
+
+                    <tr>
+                        <td colspan="8">
+                            Loading records...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="muted table-summary" id="tableSummary"
+            aria-live="polite"></p>
+
+        <p class="muted hint">
+
+            Select View to see all 11 student attributes,
+            including contact information.
+
+        </p>
+
+    </section>
+
+    <!-- ACADEMIC ANALYTICS -->
+
+    <section class="panel" id="analytics">
+
+        <div class="section-heading">
+
+            <h2>Academic analytics</h2>
+
+            <p>
+                Calculated from all currently loaded records,
+                not just filtered results.
+            </p>
+
+        </div>
+
+        <div class="analytics-grid">
+
+            <article class="subpanel">
+
+                <h3>CGPA distribution</h3>
+
+                <div id="cgpaChart"></div>
+
+            </article>
+
+            <article class="subpanel">
+
+                <h3>Attendance distribution</h3>
+
+                <div id="attendanceChart"></div>
+
+            </article>
+
+            <article class="subpanel">
+
+                <h3>Arrears status</h3>
+
+                <div id="arrearsChart"></div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- REPORTS AND EXPORT -->
+
+    <section class="panel" id="reports">
+
+        <div class="section-heading heading-row">
+
+            <div>
+
+                <h2>Reports &amp; export</h2>
+
+                <p>
+                    Download a CSV report for spreadsheet analysis.
+                </p>
+
+            </div>
+
+            <div class="actions">
+
+                <button type="button" class="secondary"
+                    id="exportFiltered">
+
+                    Export filtered
+
+                </button>
+
+                <button type="button" class="primary"
+                    id="exportAll">
+
+                    Export all
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <p class="muted" id="reportInfo">
+
+            Reports include all 11 attributes.
+            Handle contact details responsibly.
+
+        </p>
+
+        <p class="feedback" id="reportFeedback"
+            role="status"></p>
+
+    </section>
+
+    <footer>
+
+        EduManage &middot; Academic management, simplified.
+
+    </footer>
+
+</main>
+
+<!-- ADD AND EDIT STUDENT DIALOG -->
+
+<dialog id="studentDialog" aria-labelledby="formTitle">
+
+    <div class="dialog-header">
+
+        <div>
+
+            <h2 id="formTitle">Register student</h2>
+
+            <p id="formSubtitle">
+
+                Enter personal and academic information.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <form id="studentForm">
+
+        <div class="form-grid">
+
+            <label>
+
+                Register number
+
+                <input name="registerNo"
+                    type="number"
+                    min="1"
+                    max="9999999999"
+                    step="1"
+                    required>
+
+            </label>
+
+            <label>
+
+                Full name
+
+                <input name="name"
+                    maxlength="50"
+                    required>
+
+            </label>
+
+            <label>
+
+                Age
+
+                <input name="age"
+                    type="number"
+                    min="1"
+                    max="999"
+                    step="1"
+                    required>
+
+            </label>
+
+            <label>
+
+                Gender
+
+                <select name="gender" required>
+
+                    <option value="">Select gender</option>
+                    <option value="F">Female</option>
+                    <option value="M">Male</option>
+                    <option value="O">Other (if permitted)</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                Department
+
+                <input name="department"
+                    maxlength="50"
+                    required>
+
+            </label>
+
+            <label>
+
+                Academic year
+
+                <select name="academicYear" required>
+
+                    <option value="">Select year</option>
+                    <option value="1">First year</option>
+                    <option value="2">Second year</option>
+                    <option value="3">Third year</option>
+                    <option value="4">Fourth year</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                Email address
+
+                <input name="email"
+                    type="email"
+                    maxlength="100"
+                    required>
+
+            </label>
+
+            <label>
+
+                Phone number
+
+                <input name="phoneNumber"
+                    type="tel"
+                    inputmode="numeric"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
+
+            </label>
+
+            <label>
+
+                CGPA
+
+                <input name="cgpa"
+                    type="number"
+                    min="0"
+                    max="10"
+                    step="0.01"
+                    required>
+
+            </label>
+
+            <label>
+
+                Attendance (%)
+
+                <input name="attendancePercent"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    required>
+
+            </label>
+
+            <label>
+
+                Arrears count
+
+                <input name="arrearsCount"
+                    type="number"
+                    min="0"
+                    max="99"
+                    step="1"
+                    value="0">
+
+            </label>
+
+        </div>
+
+        <p class="feedback error"
+            id="formMessage"
+            role="alert"></p>
+
+        <div class="dialog-actions">
+
+            <button type="button" class="secondary"
+                id="cancelForm">
+
+                Cancel
+
+            </button>
+
+            <button type="submit" class="primary"
+                id="submitStudent">
+
+                Register student
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- VIEW STUDENT DETAILS DIALOG -->
+
+<dialog id="viewDialog" aria-labelledby="viewTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="viewTitle">Student details</h2>
+
+        <p>Personal and academic profile.</p>
+
+    </div>
+
+    <dl class="details-grid" id="studentDetails"></dl>
+
+    <div class="dialog-actions">
+
+        <button type="button" class="secondary"
+            id="closeView">
+
+            Close
+
+        </button>
+
+        <button type="button" class="primary"
+            id="editFromView">
+
+            Edit student
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- DELETE CONFIRMATION DIALOG -->
+
+<dialog id="deleteDialog"
+    class="small-dialog"
+    aria-labelledby="deleteTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="deleteTitle">Delete student?</h2>
+
+        <p id="deleteDescription"></p>
+
+    </div>
+
+    <p>
+
+        This removes the record from Oracle Database.
+        This action cannot be undone from the application.
+
+    </p>
+
+    <p class="feedback error"
+        id="deleteMessage"
+        role="alert"></p>
+
+    <div class="dialog-actions">
+
+        <button type="button" class="secondary"
+            id="cancelDelete">
+
+            Cancel
+
+        </button>
+
+        <button type="button" class="danger"
+            id="confirmDelete">
+
+            Delete student
+
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- BULK STUDENT REGISTRATION DIALOG -->
+
+<dialog id="bulkDialog" aria-labelledby="bulkTitle">
+
+    <div class="dialog-header">
+
+        <h2 id="bulkTitle">
+            Bulk Student Registration
+        </h2>
+
+        <p>Register up to 500 students at once.</p>
+
+    </div>
+
+    <div class="bulk-template">
+
+        <h3>Step 1 — Download Template</h3>
+
+        <p>
+
+            Open the template in Excel and enter
+            the student information.
+
+        </p>
+
+        <button type="button" class="secondary"
+            id="downloadTemplate">
+
+            Download CSV Template
+
+        </button>
+
+    </div>
+
+    <div class="upload-area">
+
+        <h3>Step 2 — Upload Student Records</h3>
+
+        <p>Save your spreadsheet as CSV UTF-8.</p>
+
+        <input type="file"
+            id="bulkFile"
+            accept=".csv,text/csv"
+            aria-label="Upload student CSV">
+
+    </div>
+
+    <div id="bulkPreview" aria-live="polite">
+
+        No file selected.
+
+    </div>
+
+    <p class="feedback error"
+        id="bulkMessage"
+        role="alert"></p>
+
+    <div class="dialog-actions">
+
+        <button type="button" class="secondary"
+            id="cancelBulk">
+
+            Cancel
+
+        </button>
+
+        <button type="button" class="primary"
+            id="confirmBulk" disabled>
+
+            Import Students
+
+        </button>
+
+    </div>
+
+</dialog>
+
+</body>
+
+</html>
