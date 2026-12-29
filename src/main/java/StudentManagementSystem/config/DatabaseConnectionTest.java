@@ -1,4 +1,3 @@
-
 package StudentManagementSystem.config;
 
 import org.springframework.boot.CommandLineRunner;
@@ -13,7 +12,7 @@ public class DatabaseConnectionTest {
     public CommandLineRunner testDatabase(JdbcTemplate jdbcTemplate) {
         return args -> {
             String result = jdbcTemplate.queryForObject(
-                    "SELECT 'Oracle Connected Successfully!' FROM DUAL",
+                    "SELECT 'Neon PostgreSQL Connected Successfully!'",
                     String.class);
 
             System.out.println(result);
